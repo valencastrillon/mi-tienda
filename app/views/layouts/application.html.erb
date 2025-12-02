@@ -9,6 +9,16 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
+    <nav id="nav">
+      <%= link_to root_path, class: "store-logo" do %>
+        🔴 Store
+      <% end %>
+
+      <div class="nav-group nav-group--end">
+        <%= button_to "Logout", session_path, method: :delete, class: "btn btn--link" if authenticated? %>
+      </div>
+    </nav>
+
     <%= yield :head %>
 
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
@@ -23,7 +33,13 @@
     <%= javascript_importmap_tags %>
   </head>
 
+  <!-- ... -->
   <body>
-    <%= yield %>
+    <main id="main-content">
+      <div class="notice"><%= flash[:notice] %></div>
+      <div class="alert"><%= flash[:alert] %></div>
+
+      <%= yield %>
+    </main>
   </body>
 </html>
